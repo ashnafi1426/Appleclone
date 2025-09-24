@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-const cors=require("cors");
+// const cors=require("cors");
 // App.use(cors());
 
 function Iphone() {
@@ -13,7 +13,7 @@ function Iphone() {
       setproducts(data?.products)
     };
     getIphones();
-  });
+  },[]);
   console.log(products);
   let order = 1;
   return (
@@ -67,8 +67,8 @@ function Iphone() {
                 </div>
 
                 <div className={`col-sm-12 col-md-6 order-${order2}`}>
-                  <div className="prodict-image">
-                    <img src={img} alt="" />
+                  <div className="product-image">
+                    <img src={img} alt="not" />
                   </div>
                 </div>
               </div>

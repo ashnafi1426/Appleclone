@@ -5,6 +5,7 @@ const body_parser = require("body-parser");
 var app = express();
 app.use(cors());
 // Use  body parser as middle ware
+app.use(express.static("public"))
 app.use(body_parser.urlencoded({ extended: true }));
 var mysqlConnection = mysql.createConnection({
   // socketPath: "/Applications/MAMP/tmp/mysql/mysql.sock", //path to mysql sock in MAMP
@@ -115,7 +116,6 @@ app.post("/add-product", (req, res) => {
   });
 
 });
-
 //Get all iphone's
 app.get("/iphones", (req, res) => {
  mysqlConnection.query(
@@ -126,19 +126,16 @@ app.get("/iphones", (req, res) => {
     // console.log(rows)
     let iphones={products:rows};
     console.log(iphones);
-
     if (!err) res.json({ products: rows });
     else console.log(err);
   }
 );
 });
-
 app.listen(3007, (err) => {
   if (err) {
     console.log(err)
   }
   else {
     console.log("Listening to : 3007")
-    console.log('yess')
   }
 });
